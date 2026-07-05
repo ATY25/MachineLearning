@@ -1,0 +1,1813 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Root is a plain vertical stack: top app bar, swappable content frame, and a bottom
+     navigation bar. The old hamburger DrawerLayout was replaced by BottomNavigationView so the
+     five primary destinations are always visible (premium, discoverable navigation). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/venom_bg"
+    tools:context=".MainActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize"
+        android:background="@color/venom_surface"
+        app:title="@string/title_home"
+        app:titleTextColor="@color/venom_white"
+        app:titleCentered="false" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/venom_divider" />
+
+    <FrameLayout
+        android:id="@+id/section_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- ════════════════ HOME ════════════════ -->
+        <ScrollView
+            android:id="@+id/section_home"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="18dp"
+                android:paddingBottom="28dp">
+
+                <!-- HERO: SYMBIOTE STATUS -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingVertical="22dp"
+                    android:paddingHorizontal="20dp"
+                    android:background="@drawable/bg_card_hero">
+
+                    <View
+                        android:id="@+id/status_hero_dot"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:background="@drawable/bg_status_denied"
+                        android:layout_marginEnd="16dp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/hero_label"
+                            android:textSize="11sp"
+                            android:textColor="@color/venom_amber"
+                            android:letterSpacing="0.12" />
+
+                        <TextView
+                            android:id="@+id/status_hero_text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/hero_status_idle"
+                            android:textSize="22sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/venom_white"
+                            android:letterSpacing="0.02"
+                            android:paddingTop="4dp" />
+
+                        <TextView
+                            android:id="@+id/status_hero_sub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/hero_sub_idle"
+                            android:textSize="12sp"
+                            android:textColor="@color/venom_grey_light"
+                            android:paddingTop="4dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- GUIDED SETUP BANNER (shown until essential permissions are granted) -->
+                <LinearLayout
+                    android:id="@+id/setup_banner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="16dp"
+                    android:paddingHorizontal="16dp"
+                    android:background="@drawable/bg_card"
+                    android:layout_marginTop="12dp"
+                    android:visibility="gone">
+
+                    <View
+                        android:layout_width="3dp"
+                        android:layout_height="match_parent"
+                        android:background="@color/venom_amber"
+                        android:layout_marginEnd="14dp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/setup_banner_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/setup_title_incomplete"
+                            android:textSize="14sp"
+                            android:textColor="@color/venom_white"
+                            android:textStyle="bold"
+                            android:paddingBottom="6dp" />
+
+                        <TextView
+                            android:id="@+id/setup_banner_body"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/venom_grey_light"
+                            android:textSize="13sp"
+                            android:lineSpacingMultiplier="1.5"
+                            tools:text="• Grant Usage Access…" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- PERMISSIONS -->
+                <TextView
+                    android:id="@+id/permissions_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/home_permissions_header"
+                    style="@style/LockInSectionHeader" />
+
+                    <!-- Usage Access card -->
+                    <LinearLayout
+                        android:id="@+id/card_perm_usage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingVertical="16dp"
+                        android:paddingHorizontal="16dp"
+                        android:background="@drawable/bg_card"
+                        android:layout_marginBottom="10dp">
+
+                        <View
+                            android:id="@+id/dot_usage"
+                            android:layout_width="9dp"
+                            android:layout_height="9dp"
+                            android:background="@drawable/bg_status_denied"
+                            android:layout_marginEnd="14dp" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginEnd="12dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/main_usage_title"
+                                android:textColor="@color/venom_white"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/perm_usage_desc"
+                                android:textColor="@color/venom_grey_light"
+                                android:textSize="12sp"
+                                android:paddingTop="2dp" />
+                            <TextView
+                                android:id="@+id/status_usage"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/venom_grey"
+                                android:textSize="11sp"
+                                android:paddingTop="3dp"
+                                tools:text="Required" />
+                        </LinearLayout>
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_usage_settings"
+                            style="@style/LockInButton.Tonal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:text="@string/grant"
+                            android:minWidth="76dp" />
+                    </LinearLayout>
+
+                    <!-- Display over apps card -->
+                    <LinearLayout
+                        android:id="@+id/card_perm_overlay"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingVertical="16dp"
+                        android:paddingHorizontal="16dp"
+                        android:background="@drawable/bg_card"
+                        android:layout_marginBottom="10dp">
+
+                        <View
+                            android:id="@+id/dot_overlay"
+                            android:layout_width="9dp"
+                            android:layout_height="9dp"
+                            android:background="@drawable/bg_status_denied"
+                            android:layout_marginEnd="14dp" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginEnd="12dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/main_overlay_title"
+                                android:textColor="@color/venom_white"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/perm_overlay_desc"
+                                android:textColor="@color/venom_grey_light"
+                                android:textSize="12sp"
+                                android:paddingTop="2dp" />
+                            <TextView
+                                android:id="@+id/status_overlay"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/venom_grey"
+                                android:textSize="11sp"
+                                android:paddingTop="3dp"
+                                tools:text="Required" />
+                        </LinearLayout>
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_overlay_settings"
+                            style="@style/LockInButton.Tonal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:text="@string/grant"
+                            android:minWidth="76dp" />
+                    </LinearLayout>
+
+                    <!-- Microphone card -->
+                    <LinearLayout
+                        android:id="@+id/card_perm_mic"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingVertical="16dp"
+                        android:paddingHorizontal="16dp"
+                        android:background="@drawable/bg_card"
+                        android:layout_marginBottom="10dp">
+
+                        <View
+                            android:id="@+id/dot_mic"
+                            android:layout_width="9dp"
+                            android:layout_height="9dp"
+                            android:background="@drawable/bg_status_denied"
+                            android:layout_marginEnd="14dp" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginEnd="12dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/main_mic_title"
+                                android:textColor="@color/venom_white"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/perm_mic_desc"
+                                android:textColor="@color/venom_grey_light"
+                                android:textSize="12sp"
+                                android:paddingTop="2dp" />
+                            <TextView
+                                android:id="@+id/status_mic"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/venom_grey"
+                                android:textSize="11sp"
+                                android:paddingTop="3dp"
+                                tools:text="Required" />
+                        </LinearLayout>
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_request_mic"
+                            style="@style/LockInButton.Tonal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:text="@string/grant"
+                            android:minWidth="76dp" />
+                    </LinearLayout>
+
+                    <!-- Notifications card -->
+                    <LinearLayout
+                        android:id="@+id/card_perm_notif"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingVertical="16dp"
+                        android:paddingHorizontal="16dp"
+                        android:background="@drawable/bg_card"
+                        android:layout_marginBottom="10dp">
+
+                        <View
+                            android:id="@+id/dot_notif"
+                            android:layout_width="9dp"
+                            android:layout_height="9dp"
+                            android:background="@drawable/bg_status_denied"
+                            android:layout_marginEnd="14dp" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginEnd="12dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/main_notif_title"
+                                android:textColor="@color/venom_white"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/perm_notif_desc"
+                                android:textColor="@color/venom_grey_light"
+                                android:textSize="12sp"
+                                android:paddingTop="2dp" />
+                            <TextView
+                                android:id="@+id/status_notif"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/venom_grey"
+                                android:textSize="11sp"
+                                android:paddingTop="3dp"
+                                tools:text="Required" />
+                        </LinearLayout>
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_request_notif"
+                            style="@style/LockInButton.Tonal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:text="@string/grant"
+                            android:minWidth="76dp" />
+                    </LinearLayout>
+
+                <!-- CONTROL -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/home_control_header"
+                    style="@style/LockInSectionHeader" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_start_service"
+                    style="@style/LockInButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:text="@string/btn_activate_service"
+                    android:layout_marginBottom="10dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_try_krix"
+                    style="@style/LockInButton.Ghost"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:text="@string/btn_try_krix"
+                    android:layout_marginBottom="10dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_stop_overlay_speech"
+                    style="@style/LockInButton.Stop"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:text="@string/btn_ignore_limits"
+                    android:layout_marginBottom="18dp" />
+
+                <!-- WIDGET PROMO (hidden once a widget is already placed) -->
+                <LinearLayout
+                    android:id="@+id/widget_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="16dp"
+                    android:paddingHorizontal="16dp"
+                    android:background="@drawable/bg_card"
+                    android:layout_marginBottom="18dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/widget_promo_title"
+                        android:textColor="@color/venom_white"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/widget_promo_desc"
+                        android:textColor="@color/venom_grey_light"
+                        android:textSize="12sp"
+                        android:lineSpacingMultiplier="1.45"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="14dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_add_widget"
+                        style="@style/LockInButton.Tonal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="42dp"
+                        android:text="@string/widget_promo_btn"
+                        android:minWidth="160dp" />
+                </LinearLayout>
+
+                <!-- HINT -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="14dp"
+                    android:paddingHorizontal="16dp"
+                    android:background="@drawable/bg_card"
+                    android:gravity="center_vertical">
+
+                    <View
+                        android:layout_width="3dp"
+                        android:layout_height="40dp"
+                        android:background="@color/venom_amber"
+                        android:layout_marginEnd="14dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/hint_summon"
+                        android:textSize="12sp"
+                        android:textColor="@color/venom_grey_light"
+                        android:lineSpacingMultiplier="1.5" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ════════════════ MONITORING ════════════════ -->
+        <ScrollView
+            android:id="@+id/section_monitoring"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:scrollbars="none"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="18dp"
+                android:paddingBottom="28dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/monitoring_header"
+                    style="@style/LockInSectionHeader"
+                    android:paddingTop="6dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="18dp"
+                    android:paddingHorizontal="16dp"
+                    android:background="@drawable/bg_card"
+                    android:layout_marginBottom="14dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/monitoring_apps_label"
+                        style="@style/LockInFieldLabel" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingBottom="18dp">
+
+                        <TextView
+                            android:id="@+id/text_selected_apps"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/monitoring_apps_none"
+                            android:textColor="@color/venom_white"
+                            android:textSize="14sp"
+                            android:layout_marginEnd="12dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_select_apps"
+                            style="@style/LockInButton.Tonal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="42dp"
+                            android:text="@string/btn_select_apps"
+                            android:minWidth="108dp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/monitoring_limit_label"
+                        style="@style/LockInFieldLabel" />
+
+                    <EditText
+                        android:id="@+id/edit_daily_limit"
+                        style="@style/LockInField"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/monitoring_limit_hint"
+                        android:inputType="number"
+                        android:maxLines="1"
+                        android:layout_marginBottom="16dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/monitoring_today_label"
+                        style="@style/LockInFieldLabel" />
+
+                    <TextView
+                        android:id="@+id/text_usage_today"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/venom_white"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        tools:text="0m / 30m used today" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_save_monitoring"
+                    style="@style/LockInButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:text="@string/btn_save_monitoring" />
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ════════════════ STATS ════════════════ -->
+        <ScrollView
+            android:id="@+id/section_stats"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:scrollbars="none"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="18dp"
+                android:paddingBottom="28dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/title_stats"
+                    style="@style/LockInSectionHeader"
+                    android:paddingTop="6dp" />
+
+                <!-- Empty state -->
+                <TextView
+                    android:id="@+id/stats_empty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/stats_empty"
+                    android:textColor="@color/venom_grey_light"
+                    android:textSize="13sp"
+                    android:lineSpacingMultiplier="1.5"
+                    android:padding="18dp"
+                    android:background="@drawable/bg_card"
+                    android:visibility="gone" />
+
+                <!-- Screen time: most-used apps across the WHOLE phone (not just monitored) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="18dp"
+                    android:paddingHorizontal="18dp"
+                    android:background="@drawable/bg_card"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/stats_topapps_label"
+                        style="@style/LockInFieldLabel"
+                        android:paddingBottom="14dp" />
+
+                    <LinearLayout
+                        android:id="@+id/stats_topapps_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <TextView
+                        android:id="@+id/stats_topapps_empty"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/stats_topapps_empty"
+                        android:textColor="@color/venom_grey"
+                        android:textSize="13sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- Screen time: hourly usage pattern (when you're on your phone) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="18dp"
+                    android:paddingHorizontal="18dp"
+                    android:background="@drawable/bg_card"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/stats_hourly_label"
+                        style="@style/LockInFieldLabel"
+                        android:paddingBottom="14dp" />
+
+                    <LinearLayout
+                        android:id="@+id/stats_hourly_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="84dp"
+                        android:orientation="horizontal"
+                        android:gravity="bottom" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingTop="6dp">
+
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="12a" android:textSize="9sp"
+                            android:textColor="@color/venom_grey" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:gravity="center" android:text="6a"
+                            android:textSize="9sp" android:textColor="@color/venom_grey" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:gravity="center" android:text="12p"
+                            android:textSize="9sp" android:textColor="@color/venom_grey" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:gravity="center" android:text="6p"
+                            android:textSize="9sp" android:textColor="@color/venom_grey" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:gravity="end" android:text="11p"
+                            android:textSize="9sp" android:textColor="@color/venom_grey" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Today's budget (live) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="20dp"
+                    android:paddingHorizontal="20dp"
+                    android:background="@drawable/bg_card_hero"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/stats_today_label"
+                        android:textSize="11sp"
+                        android:textColor="@color/venom_amber"
+                        android:letterSpacing="0.12" />
+
+                    <TextView
+                        android:id="@+id/stats_today_remaining"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 min left today"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/venom_white"
+                        android:paddingTop="4dp" />
+
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/stats_today_progress"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:max="100"
+                        android:progress="0"
+                        android:indeterminate="false"
+                        app:trackThickness="10dp"
+                        app:trackCornerRadius="5dp"
+                        app:indicatorColor="@color/venom_amber"
+                        app:trackColor="@color/venom_input_bg" />
+
+                    <TextView
+                        android:id="@+id/stats_today_used"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 / 0 min used today"
+                        android:textSize="12sp"
+                        android:textColor="@color/venom_grey_light"
+                        android:paddingTop="10dp" />
+                </LinearLayout>
+
+                <!-- Streak hero -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="24dp"
+                    android:paddingHorizontal="20dp"
+                    android:background="@drawable/bg_card_hero"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:id="@+id/stats_current_streak"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textSize="48sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/venom_amber" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/stats_streak_label"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/venom_white"
+                        android:letterSpacing="0.04"
+                        android:paddingTop="2dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/stats_streak_sub"
+                        android:textSize="12sp"
+                        android:textColor="@color/venom_grey_light"
+                        android:paddingTop="3dp" />
+                </LinearLayout>
+
+                <!-- Metric grid (3 rows × 2) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingVertical="18dp"
+                        android:paddingHorizontal="18dp"
+                        android:background="@drawable/bg_card"
+                        android:layout_marginEnd="6dp">
+
+                        <TextView
+                            android:id="@+id/stats_best_streak"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textSize="26sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/venom_white" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stats_best_label"
+                            android:textSize="12sp"
+                            android:textColor="@color/venom_grey_light"
+                            android:paddingTop="3dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingVertical="18dp"
+                        android:paddingHorizontal="18dp"
+                        android:background="@drawable/bg_card"
+                        android:layout_marginStart="6dp">
+
+                        <TextView
+                            android:id="@+id/stats_wins"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textSize="26sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/venom_white" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stats_wins_label"
+                            android:textSize="12sp"
+                            android:textColor="@color/venom_grey_light"
+                            android:paddingTop="3dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingVertical="18dp"
+                        android:paddingHorizontal="18dp"
+                        android:background="@drawable/bg_card"
+                        android:layout_marginEnd="6dp">
+
+                        <TextView
+                            android:id="@+id/stats_win_rate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0%"
+                            android:textSize="26sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/venom_amber" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stats_win_rate_label"
+                            android:textSize="12sp"
+                            android:textColor="@color/venom_grey_light"
+                            android:paddingTop="3dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingVertical="18dp"
+                        android:paddingHorizontal="18dp"
+                        android:background="@drawable/bg_card"
+                        android:layout_marginStart="6dp">
+
+                        <TextView
+                            android:id="@+id/stats_avg_daily"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0m"
+                            android:textSize="26sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/venom_white" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stats_avg_label"
+                            android:textSize="12sp"
+                            android:textColor="@color/venom_grey_light"
+                            android:paddingTop="3dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingVertical="18dp"
+                        android:paddingHorizontal="18dp"
+                        android:background="@drawable/bg_card"
+                        android:layout_marginEnd="6dp">
+
+                        <TextView
+                            android:id="@+id/stats_reclaimed"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0m"
+                            android:textSize="26sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/venom_green" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stats_reclaimed_label"
+                            android:textSize="12sp"
+                            android:textColor="@color/venom_grey_light"
+                            android:paddingTop="3dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingVertical="18dp"
+                        android:paddingHorizontal="18dp"
+                        android:background="@drawable/bg_card"
+                        android:layout_marginStart="6dp">
+
+                        <TextView
+                            android:id="@+id/stats_days_tracked"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textSize="26sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/venom_white" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stats_days_label"
+                            android:textSize="12sp"
+                            android:textColor="@color/venom_grey_light"
+                            android:paddingTop="3dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 7-day chart -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="18dp"
+                    android:paddingHorizontal="18dp"
+                    android:background="@drawable/bg_card"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/stats_chart_label"
+                        style="@style/LockInFieldLabel"
+                        android:paddingBottom="14dp" />
+
+                    <LinearLayout
+                        android:id="@+id/stats_bar_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="150dp"
+                        android:orientation="horizontal"
+                        android:gravity="bottom" />
+                </LinearLayout>
+
+                <!-- This week total -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="18dp"
+                    android:paddingHorizontal="18dp"
+                    android:background="@drawable/bg_card">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/stats_week_label"
+                        style="@style/LockInFieldLabel" />
+
+                    <TextView
+                        android:id="@+id/stats_week_total"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0m"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/venom_white" />
+                </LinearLayout>
+
+                <!-- Per-app breakdown (today) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="18dp"
+                    android:paddingHorizontal="18dp"
+                    android:background="@drawable/bg_card"
+                    android:layout_marginTop="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/stats_byapp_label"
+                        style="@style/LockInFieldLabel"
+                        android:paddingBottom="14dp" />
+
+                    <LinearLayout
+                        android:id="@+id/stats_app_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <TextView
+                        android:id="@+id/stats_app_empty"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/stats_byapp_empty"
+                        android:textColor="@color/venom_grey"
+                        android:textSize="13sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- Best day challenge -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="18dp"
+                    android:paddingHorizontal="18dp"
+                    android:background="@drawable/bg_card"
+                    android:layout_marginTop="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/stats_best_day_label"
+                        style="@style/LockInFieldLabel" />
+
+                    <TextView
+                        android:id="@+id/stats_best_day"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="—"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/venom_white" />
+
+                    <TextView
+                        android:id="@+id/stats_best_challenge"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textColor="@color/venom_grey_light"
+                        android:textSize="13sp"
+                        android:paddingTop="4dp" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ════════════════ PROFILE ════════════════ -->
+        <ScrollView
+            android:id="@+id/section_profile"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:scrollbars="none"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="18dp"
+                android:paddingBottom="28dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/profile_header"
+                    style="@style/LockInSectionHeader"
+                    android:paddingTop="6dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="18dp"
+                    android:paddingHorizontal="16dp"
+                    android:background="@drawable/bg_card"
+                    android:layout_marginBottom="14dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Name"
+                        style="@style/LockInFieldLabel" />
+
+                    <EditText
+                        android:id="@+id/edit_profile_name"
+                        style="@style/LockInField"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Your name"
+                        android:inputType="textPersonName"
+                        android:maxLines="1"
+                        android:layout_marginBottom="16dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Gender"
+                        style="@style/LockInFieldLabel" />
+
+                    <RadioGroup
+                        android:id="@+id/rg_gender"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="16dp">
+
+                        <RadioButton
+                            android:id="@+id/rb_gender_male"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Male"
+                            android:textColor="@color/venom_white"
+                            android:textSize="14sp"
+                            android:layout_marginEnd="20dp"
+                            android:buttonTint="@color/venom_amber" />
+
+                        <RadioButton
+                            android:id="@+id/rb_gender_female"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Female"
+                            android:textColor="@color/venom_white"
+                            android:textSize="14sp"
+                            android:layout_marginEnd="20dp"
+                            android:buttonTint="@color/venom_amber" />
+
+                        <RadioButton
+                            android:id="@+id/rb_gender_other"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Other"
+                            android:textColor="@color/venom_white"
+                            android:textSize="14sp"
+                            android:buttonTint="@color/venom_amber" />
+                    </RadioGroup>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="16dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginEnd="12dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Age"
+                                style="@style/LockInFieldLabel" />
+
+                            <EditText
+                                android:id="@+id/edit_profile_age"
+                                style="@style/LockInField"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:hint="e.g. 21"
+                                android:inputType="number"
+                                android:maxLines="1" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="2"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="What you do"
+                                style="@style/LockInFieldLabel" />
+
+                            <EditText
+                                android:id="@+id/edit_profile_occupation"
+                                style="@style/LockInField"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:hint="Student / Dev / Founder…"
+                                android:inputType="textCapSentences"
+                                android:maxLines="1" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Main goal"
+                        style="@style/LockInFieldLabel" />
+
+                    <EditText
+                        android:id="@+id/edit_profile_goal"
+                        style="@style/LockInField"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="What are you building toward?"
+                        android:inputType="textMultiLine"
+                        android:gravity="top"
+                        android:maxLines="3"
+                        android:layout_marginBottom="16dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Current task"
+                        style="@style/LockInFieldLabel" />
+
+                    <EditText
+                        android:id="@+id/edit_profile_task"
+                        style="@style/LockInField"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="What are you working on right now?"
+                        android:inputType="textMultiLine"
+                        android:gravity="top"
+                        android:maxLines="3"
+                        android:layout_marginBottom="16dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Sleep hours / night"
+                        style="@style/LockInFieldLabel" />
+
+                    <EditText
+                        android:id="@+id/edit_profile_sleep"
+                        style="@style/LockInField"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="e.g. 6"
+                        android:inputType="number"
+                        android:maxLines="1"
+                        android:layout_marginBottom="16dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Biggest struggle"
+                        style="@style/LockInFieldLabel" />
+
+                    <EditText
+                        android:id="@+id/edit_profile_struggle"
+                        style="@style/LockInField"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Procrastination, focus, consistency…"
+                        android:inputType="textMultiLine"
+                        android:gravity="top"
+                        android:maxLines="3"
+                        android:layout_marginBottom="18dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="How KRIX should push you"
+                        style="@style/LockInFieldLabel" />
+
+                    <RadioGroup
+                        android:id="@+id/rg_motivation_style"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <RadioButton
+                            android:id="@+id/rb_style_tough"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Tough love, no excuses, just results"
+                            android:textColor="@color/venom_white"
+                            android:textSize="14sp"
+                            android:paddingVertical="4dp"
+                            android:buttonTint="@color/venom_amber" />
+
+                        <RadioButton
+                            android:id="@+id/rb_style_hype"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Hype mode, keep energy high"
+                            android:textColor="@color/venom_white"
+                            android:textSize="14sp"
+                            android:paddingVertical="4dp"
+                            android:buttonTint="@color/venom_amber" />
+
+                        <RadioButton
+                            android:id="@+id/rb_style_gentle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Gentle nudges, supportive and calm"
+                            android:textColor="@color/venom_white"
+                            android:textSize="14sp"
+                            android:paddingVertical="4dp"
+                            android:buttonTint="@color/venom_amber" />
+
+                        <RadioButton
+                            android:id="@+id/rb_style_balanced"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Balanced, read the situation"
+                            android:textColor="@color/venom_white"
+                            android:textSize="14sp"
+                            android:paddingVertical="4dp"
+                            android:buttonTint="@color/venom_amber" />
+
+                        <RadioButton
+                            android:id="@+id/rb_style_bully"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/rb_style_bully"
+                            android:textColor="@color/venom_white"
+                            android:textSize="14sp"
+                            android:paddingVertical="4dp"
+                            android:buttonTint="@color/venom_amber" />
+                    </RadioGroup>
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_save_profile"
+                    style="@style/LockInButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:text="Save profile" />
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ════════════════ SETTINGS (Preferences + Support) ════════════════ -->
+        <ScrollView
+            android:id="@+id/section_preferences"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:scrollbars="none"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="18dp"
+                android:paddingBottom="28dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_header"
+                    style="@style/LockInSectionHeader"
+                    android:paddingTop="6dp" />
+
+                <!-- Grouped toggle list -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card">
+
+                    <!-- Caption toggle -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingVertical="14dp"
+                        android:paddingHorizontal="16dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginEnd="12dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_captions_label"
+                                android:textColor="@color/venom_white"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_captions_desc"
+                                android:textColor="@color/venom_grey_light"
+                                android:textSize="12sp"
+                                android:paddingTop="2dp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.switchmaterial.SwitchMaterial
+                            android:id="@+id/switch_captions"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/venom_divider"
+                        android:layout_marginStart="16dp" />
+
+                    <!-- Effects toggle -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingVertical="14dp"
+                        android:paddingHorizontal="16dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginEnd="12dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_effects_label"
+                                android:textColor="@color/venom_white"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_effects_desc"
+                                android:textColor="@color/venom_grey_light"
+                                android:textSize="12sp"
+                                android:paddingTop="2dp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.switchmaterial.SwitchMaterial
+                            android:id="@+id/switch_effects"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/venom_divider"
+                        android:layout_marginStart="16dp" />
+
+                    <!-- Floating bubble toggle -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingVertical="14dp"
+                        android:paddingHorizontal="16dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginEnd="12dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_bubble_label"
+                                android:textColor="@color/venom_white"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_bubble_desc"
+                                android:textColor="@color/venom_grey_light"
+                                android:textSize="12sp"
+                                android:paddingTop="2dp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.switchmaterial.SwitchMaterial
+                            android:id="@+id/switch_bubble"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="false" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- ── Intervention behaviour ───────────────────────────── -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_intervention_header"
+                    style="@style/LockInSectionHeader"
+                    android:paddingTop="18dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card">
+
+                    <!-- Breathe pause toggle -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingVertical="14dp"
+                        android:paddingHorizontal="16dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginEnd="12dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_breathe_label"
+                                android:textColor="@color/venom_white"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_breathe_desc"
+                                android:textColor="@color/venom_grey_light"
+                                android:textSize="12sp"
+                                android:paddingTop="2dp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.switchmaterial.SwitchMaterial
+                            android:id="@+id/switch_breathe"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/venom_divider"
+                        android:layout_marginStart="16dp" />
+
+                    <!-- Extensions toggle -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingVertical="14dp"
+                        android:paddingHorizontal="16dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginEnd="12dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_extensions_label"
+                                android:textColor="@color/venom_white"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_extensions_desc"
+                                android:textColor="@color/venom_grey_light"
+                                android:textSize="12sp"
+                                android:paddingTop="2dp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.switchmaterial.SwitchMaterial
+                            android:id="@+id/switch_extensions"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/venom_divider"
+                        android:layout_marginStart="16dp" />
+
+                    <!-- Eye-follow toggle -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingVertical="14dp"
+                        android:paddingHorizontal="16dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginEnd="12dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_eyefollow_label"
+                                android:textColor="@color/venom_white"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_eyefollow_desc"
+                                android:textColor="@color/venom_grey_light"
+                                android:textSize="12sp"
+                                android:paddingTop="2dp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.switchmaterial.SwitchMaterial
+                            android:id="@+id/switch_eye_follow"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/venom_divider"
+                        android:layout_marginStart="16dp" />
+
+                    <!-- Rotate reactions toggle -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingVertical="14dp"
+                        android:paddingHorizontal="16dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginEnd="12dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_rotate_label"
+                                android:textColor="@color/venom_white"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_rotate_desc"
+                                android:textColor="@color/venom_grey_light"
+                                android:textSize="12sp"
+                                android:paddingTop="2dp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.switchmaterial.SwitchMaterial
+                            android:id="@+id/switch_rotate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_replay_tutorial"
+                    style="@style/LockInButton.Ghost"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/btn_replay_tutorial" />
+
+                <!-- SUPPORT (folded in from the old drawer destination) -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/support_header"
+                    style="@style/LockInSectionHeader" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="16dp"
+                    android:paddingHorizontal="16dp"
+                    android:background="@drawable/bg_card">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/support_desc"
+                        android:textColor="@color/venom_grey_light"
+                        android:textSize="13sp"
+                        android:lineSpacingMultiplier="1.5"
+                        android:paddingBottom="14dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_watch_ad"
+                        style="@style/LockInButton.Ghost"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:text="@string/btn_watch_ad" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+    </FrameLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/venom_divider" />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/venom_surface"
+        app:elevation="0dp"
+        app:labelVisibilityMode="labeled"
+        app:itemIconTint="@color/bottom_nav_item_color"
+        app:itemTextColor="@color/bottom_nav_item_color"
+        app:itemRippleColor="@color/venom_amber_glow"
+        app:itemActiveIndicatorStyle="@style/LockInNavIndicator"
+        app:menu="@menu/bottom_nav_menu" />
+
+</LinearLayout>

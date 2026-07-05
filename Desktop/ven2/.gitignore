@@ -1,0 +1,19 @@
+/.gradle/
+/build/
+**/build/
+/.idea/
+*.iml
+/local.properties
+/.cxx/
+*.apk
+*.ap_
+*.aab
+.DS_Store
+
+# Auto-downloaded by Gradle at build time (see app/build.gradle.kts)
+/app/libs/sherpa-onnx-*.aar
+/app/src/main/assets/vits-piper-*/
+
+# Java heap dumps (Gradle/IDE OutOfMemoryError dumps)
+*.hprof
+java_pid*.hprof

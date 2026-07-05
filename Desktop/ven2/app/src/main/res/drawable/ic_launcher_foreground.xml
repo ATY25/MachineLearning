@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Adaptive-icon FOREGROUND: the KRIX bolt mark (amber) on the separate dark background layer.
+  Centred in the 72dp masked safe zone so it reads big and never clips on round launcher masks.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- KRIX bolt mark — energy / drive / momentum. Centred in the adaptive icon's circular
+         safe zone so it never clips on round launcher masks. -->
+    <path
+        android:fillColor="#FF9E22"
+        android:pathData="M60,24 L36,58 L51,58 L46,86 L74,50 L57,50 Z" />
+</vector>

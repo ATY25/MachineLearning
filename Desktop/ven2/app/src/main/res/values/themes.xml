@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.GrindMate" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/venom_red</item>
+        <item name="colorPrimaryVariant">@color/venom_red_dark</item>
+        <item name="colorOnPrimary">@color/venom_on_accent</item>
+        <item name="colorSecondary">@color/venom_amber_bright</item>
+        <item name="colorAccent">@color/venom_red</item>
+        <item name="colorControlActivated">@color/venom_red</item>
+        <item name="colorControlHighlight">@color/venom_amber_glow</item>
+        <item name="colorSurface">@color/venom_surface</item>
+        <item name="colorOnSurface">@color/venom_white</item>
+        <item name="android:colorBackground">@color/venom_bg</item>
+        <item name="android:windowBackground">@color/venom_bg</item>
+        <item name="android:statusBarColor">@color/venom_bg</item>
+        <item name="android:navigationBarColor">@color/venom_bg</item>
+        <item name="android:textColorPrimary">@color/venom_white</item>
+        <item name="android:textColorSecondary">@color/venom_grey</item>
+        <item name="android:textColorHint">@color/venom_grey</item>
+    </style>
+
+    <!-- Translucent surface for the KRIX typing screen. A real Activity (not an overlay) so the
+         soft keyboard, "float above keyboard", and staged Back all work reliably on every device. -->
+    <style name="Theme.KrixChat" parent="Theme.GrindMate">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <!-- Invisible, no-chrome theme for the widget action trampoline activity. -->
+    <style name="Theme.Transparent" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <!-- Filled amber button — dark text for high contrast on the bright accent. -->
+    <style name="LockInButton" parent="Widget.Material3.Button">
+        <item name="android:backgroundTint">@color/venom_red</item>
+        <item name="android:textColor">@color/venom_on_accent</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:textSize">15sp</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="android:elevation">0dp</item>
+        <item name="rippleColor">@color/venom_amber_glow</item>
+    </style>
+
+    <style name="LockInButton.Active" parent="LockInButton">
+        <item name="android:backgroundTint">@color/venom_green_dim</item>
+        <item name="strokeColor">@color/venom_green</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/venom_green</item>
+    </style>
+
+    <!-- Secondary / dim amber outline (e.g. "Ignore limits today"). -->
+    <style name="LockInButton.Stop" parent="LockInButton">
+        <item name="android:backgroundTint">@color/venom_red_dim</item>
+        <item name="strokeColor">@color/venom_red</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/venom_red</item>
+    </style>
+
+    <!-- Quiet outlined button for secondary actions. -->
+    <style name="LockInButton.Ghost" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/venom_card_border</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/venom_white</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:textSize">15sp</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="rippleColor">@color/venom_amber_glow</item>
+    </style>
+
+    <!-- Compact amber-tonal pill for inline actions like GRANT / Select. -->
+    <style name="LockInButton.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:backgroundTint">@color/venom_amber_dim</item>
+        <item name="android:textColor">@color/venom_amber</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="rippleColor">@color/venom_amber_glow</item>
+    </style>
+
+    <style name="LockInCard" parent="">
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:layout_marginBottom">3dp</item>
+    </style>
+
+    <style name="LockInLabel" parent="">
+        <item name="android:textColor">@color/venom_white</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- Calm grouped-list section header (sentence case, muted). -->
+    <style name="LockInSectionHeader" parent="">
+        <item name="android:textColor">@color/venom_grey_light</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:paddingTop">22dp</item>
+    </style>
+
+    <!-- Quiet field label above an input. -->
+    <style name="LockInFieldLabel" parent="">
+        <item name="android:textColor">@color/venom_grey_light</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:paddingBottom">7dp</item>
+    </style>
+
+    <!-- Amber-tinted active pill behind the selected bottom-nav icon. -->
+    <style name="LockInNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/venom_amber_dim</item>
+    </style>
+
+    <!-- Filled, rounded text input. -->
+    <style name="LockInField" parent="">
+        <item name="android:background">@drawable/bg_field</item>
+        <item name="android:textColor">@color/venom_white</item>
+        <item name="android:textColorHint">@color/venom_grey</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingHorizontal">14dp</item>
+        <item name="android:paddingVertical">12dp</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+</resources>

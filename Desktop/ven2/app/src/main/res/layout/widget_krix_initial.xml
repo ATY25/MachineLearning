@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Placeholder shown by the launcher the instant the widget is placed, BEFORE the provider's
+  first onUpdate runs. This matters on a fresh install: Android keeps a never-opened app in the
+  "stopped" state and withholds the widget-update broadcast until the app is launched once, so
+  onUpdate can't render real data yet. The host inflates THIS layout from resources without
+  running app code, so it always shows a styled card (not blank white) telling the user what to do.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:background="@drawable/bg_card_hero"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="@null"
+            android:background="@drawable/bg_status_denied" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="KRIX"
+            android:textColor="@color/venom_white"
+            android:textStyle="bold"
+            android:textSize="17sp"
+            android:letterSpacing="0.08" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Open the app to activate"
+        android:textColor="@color/venom_grey_light"
+        android:textSize="13sp"
+        android:paddingTop="10dp" />
+</LinearLayout>

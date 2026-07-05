@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Certificate pinning for the Groq API (SECURITY_AUDIT.md #10).
+
+  WHY ROOT-CA PINS (not the leaf): api.groq.com is fronted by Cloudflare, which rotates the
+  issuing CA between Let's Encrypt, Google Trust Services and SSL.com without notice. Pinning
+  the leaf/intermediate would randomly brick the app on Cloudflare's next rotation, so we pin
+  the SPKI hashes of ALL root CAs those three families chain to. An attacker with a rogue CA
+  (corporate MITM proxy, user-installed cert) still fails: their chain terminates elsewhere.
+
+  Pins are SHA-256 of each root's SubjectPublicKeyInfo, computed from the Mozilla/Ubuntu
+  system trust store on 2026-07-05.
+
+  EXPIRATION: after this date the pins stop being enforced (normal TLS validation continues),
+  so a stale pin set can never permanently break the app. Re-verify + extend it yearly.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">api.groq.com</domain>
+        <pin-set expiration="2027-07-01">
+            <!-- Let's Encrypt: ISRG Root X1 / X2 -->
+            <pin digest="SHA-256">C5+lpZ7tcVwmwQIMcRtPbsQtWLABXhQzejna0wHFr8M=</pin>
+            <pin digest="SHA-256">diGVwiVYbubAI3RW4hB9xU8e/CH2GnkuvVFZE8zmgzI=</pin>
+            <!-- Google Trust Services: GTS Root R1 / R3 / R4 -->
+            <pin digest="SHA-256">hxqRlPTu1bMS/0DITB1SSu0vd4u/8l8TjPgfaAp63Gc=</pin>
+            <pin digest="SHA-256">QXnt2YHvdHR3tJYmQIr0Paosp6t/nggsEGD4QJZ3Q0g=</pin>
+            <pin digest="SHA-256">mEflZT5enoR1FuXLgYYGqnVEoZvmf9c2bVBpiOjYQ0c=</pin>
+            <!-- SSL.com: Root CA RSA / ECC + TLS Root 2022 RSA / ECC -->
+            <pin digest="SHA-256">0cRTd+vc1hjNFlHcLgLCHXUeWqn80bNDH/bs9qMTSPo=</pin>
+            <pin digest="SHA-256">oyD01TTXvpfBro3QSZc1vIlcMjrdLTiL/M9mLCPX+Zo=</pin>
+            <pin digest="SHA-256">K89VOmb1cJAN3TK6bf4ezAbJGC1mLcG2Dh97dnwr3VQ=</pin>
+            <pin digest="SHA-256">G/ANXI8TwJTdF+AFBM8IiIUPEv0Gf6H5LA/b9guG4yE=</pin>
+        </pin-set>
+    </domain-config>
+    <!-- Everything else (AdMob etc.): default platform validation, no cleartext anywhere. -->
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

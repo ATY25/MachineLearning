@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ════════════════════════════════════════════════════════════════════
+         KRIX palette — "sleek dark + amber neon"
+         Near-black layered surfaces, a single vivid amber-orange accent that
+         glows, warm off-white text. Green stays reserved for the live/active
+         state so on/off reads instantly. The venom_* names are kept so every
+         existing layout, style and drawable re-skins automatically.
+         ════════════════════════════════════════════════════════════════════ -->
+
+    <!-- Surfaces (darkest → lightest) -->
+    <color name="venom_bg">#08080A</color>        <!-- app background, near-black -->
+    <color name="venom_surface">#101014</color>   <!-- toolbar, nav bar, sheets -->
+    <color name="venom_card">#16161B</color>      <!-- card fill -->
+    <color name="venom_card_border">#26262E</color> <!-- softer hairline border -->
+    <color name="venom_divider">#1E1E25</color>
+    <color name="venom_input_bg">#1B1B21</color>  <!-- filled text-field background -->
+    <color name="venom_input_border">#2E2E38</color>
+
+    <!-- Amber accent (the "venom_red" names now drive amber everywhere) -->
+    <color name="venom_red">#FF9E22</color>       <!-- primary accent, amber-orange -->
+    <color name="venom_red_dark">#C9700A</color>  <!-- deep amber (pressed / strokes) -->
+    <color name="venom_red_dim">#33240C</color>   <!-- amber-tinted dark fill -->
+
+    <!-- Explicit accent aliases (use these in new work) -->
+    <color name="venom_amber">#FF9E22</color>
+    <color name="venom_amber_bright">#FFB347</color>
+    <color name="venom_amber_dim">#33240C</color>
+    <color name="venom_amber_glow">#55FF9E22</color>   <!-- translucent, for glow borders -->
+    <color name="venom_on_accent">#120A02</color>      <!-- near-black text on amber fills -->
+
+    <!-- Text -->
+    <color name="venom_white">#F3EFE8</color>     <!-- warm off-white -->
+    <color name="venom_grey">#7E7C78</color>
+    <color name="venom_grey_light">#B6B1A8</color>
+
+    <!-- Status (semantic) -->
+    <color name="venom_green">#3DDc7A</color>     <!-- active / granted -->
+    <color name="venom_green_dim">#0E3320</color>
+    <color name="venom_danger">#FF4D4D</color>    <!-- true error / denied, if needed -->
+
+    <!-- Legacy aliases — keep pointing at the palette so nothing breaks -->
+    <color name="grind_primary">#FF9E22</color>
+    <color name="grind_primary_dark">#070708</color>
+    <color name="grind_surface">#0E0E11</color>
+    <color name="ic_launcher_background">#0A0A0A</color>
+</resources>

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lock In</string>
+    <string name="channel_foreground_name">Monitoring</string>
+    <string name="channel_foreground_desc">Keeps session tracking active in the background</string>
+    <string name="notification_title">Lock In active</string>
+    <string name="notification_body">Watching your selected apps · Tap to open settings</string>
+    <string name="overlay_window_title">Lock In</string>
+    <string name="venom_icon_description">KRIX, tap to speak</string>
+    <string name="intervention_line">Hey. We see exactly what you are doing. Every minute wasted here is a minute someone hungrier is putting in work. Close the app. Now.</string>
+    <string name="lockin_error_no_api_key">No connection. Add your Groq API key to local.properties and rebuild.</string>
+    <string name="lockin_error_invalid_api_key">That key is dead. Replace it and try again.</string>
+    <string name="lockin_error_api_forbidden">Access denied. Check that your Groq API key has the correct permissions.</string>
+    <string name="lockin_error_quota">We have hit the limit. Wait, or get a new key.</string>
+    <string name="lockin_error_model">The model is unreachable. Try again later.</string>
+    <string name="lockin_error_network">No signal. We are cut off. Check your connection.</string>
+    <string name="lockin_error_generation">Something interrupted us. Tap the icon and try again.</string>
+    <string name="main_groq_hint">Add GROQ_API_KEY=your_key to local.properties then rebuild.</string>
+
+    <string name="status_granted">Granted</string>
+    <string name="status_required">Required</string>
+    <string name="status_not_required">Not required on this Android version</string>
+
+    <!-- Plain-language permission descriptions (grouped setup list on Home) -->
+    <string name="home_control_header">Control</string>
+    <string name="home_permissions_header">Permissions</string>
+    <string name="perm_usage_desc">Lets KRIX see your screen time</string>
+    <string name="perm_overlay_desc">Lets KRIX appear over other apps</string>
+    <string name="perm_mic_desc">Optional, so you can talk back</string>
+    <string name="perm_notif_desc">Keeps monitoring running in the background</string>
+    <string name="profile_header">Your profile</string>
+    <string name="settings_header">Settings</string>
+    <string name="support_header">Support</string>
+    <string name="grant">Grant</string>
+
+    <!-- Home-screen widget promo -->
+    <string name="widget_promo_title">Add the KRIX widget</string>
+    <string name="widget_promo_desc">Put KRIX on your home screen for one-tap Talk, your live usage, and an Activate toggle, without opening the app.</string>
+    <string name="widget_promo_btn">Add to home screen</string>
+    <string name="widget_pin_unsupported">Your launcher can\'t add widgets automatically. Long-press your home screen, tap Widgets, and find Lock In.</string>
+
+    <string name="main_usage_title">Usage access</string>
+    <string name="main_overlay_title">Display over other apps</string>
+    <string name="main_mic_title">Microphone</string>
+    <string name="main_notif_title">Notifications</string>
+    <string name="btn_open_usage">Open usage access</string>
+    <string name="btn_open_overlay">Open overlay permission</string>
+    <string name="btn_request_mic">Request microphone</string>
+    <string name="btn_request_notif">Request notifications</string>
+    <string name="btn_activate_service">Activate KRIX</string>
+    <string name="caption_venom_listening">Listening…</string>
+    <string name="settings_captions_label">Show captions</string>
+    <string name="settings_captions_desc">Display KRIX\'s words on the floating overlay</string>
+    <string name="settings_effects_label">Glitch &amp; takeover effects</string>
+    <string name="settings_effects_desc">Screen glitches when KRIX appears, red pulse while he speaks</string>
+
+    <!-- Monitoring -->
+    <string name="monitoring_header">Monitoring</string>
+    <string name="monitoring_apps_label">Apps to monitor</string>
+    <string name="monitoring_apps_none">No apps selected</string>
+    <string name="btn_select_apps">Select apps</string>
+    <string name="monitoring_limit_label">Daily limit (minutes)</string>
+    <string name="monitoring_limit_hint">e.g. 30</string>
+    <string name="monitoring_today_label">Today</string>
+    <string name="btn_save_monitoring">Save</string>
+    <string name="dialog_select_apps_title">Apps to monitor</string>
+    <string name="dialog_loading_apps">Loading apps…</string>
+    <string name="monitoring_saved">Monitoring settings saved.</string>
+    <string name="picker_title">Apps to monitor</string>
+    <string name="picker_search_hint">Search apps</string>
+    <string name="picker_done">Done</string>
+    <string name="tutorial_skip">Skip</string>
+    <string name="tutorial_back">Back</string>
+    <string name="tutorial_next">Next</string>
+    <string name="tutorial_done">Done</string>
+    <string name="btn_replay_tutorial">Replay tutorial</string>
+    <string name="hero_label">Symbiote status</string>
+    <string name="hero_status_idle">Dormant</string>
+    <string name="hero_status_active">Active · Hunting</string>
+    <string name="hero_sub_idle">KRIX is asleep. Activate him below.</string>
+    <string name="hero_sub_active">Watching your apps. Scroll at your own risk.</string>
+    <string name="btn_deactivate_service">Deactivate KRIX</string>
+    <string name="btn_start_service">Start background monitoring</string>
+    <string name="btn_stop_overlay_speech">Stop overlay &amp; voice session</string>
+    <string name="btn_watch_ad">Watch ad to support</string>
+    <string name="support_desc">Free to use. Watch a short ad to keep KRIX alive.</string>
+    <string name="ad_thank_you">Thank you. We appreciate the support. Now get back to work.</string>
+    <string name="ad_not_ready">Ad not ready yet. Try again in a moment.</string>
+    <string name="btn_stop_krix">STOP KRIX</string>
+    <string name="btn_ignore_limits">Ignore limits today</string>
+    <string name="btn_limits_ignored">Limits off today · Tap to resume</string>
+    <string name="toast_limits_ignored">Limits off for today. KRIX won\'t interrupt your apps, but Talk on the widget still works.</string>
+    <string name="toast_limits_resumed">Limits back on. KRIX will step in when you go over.</string>
+
+    <!-- Sections / navigation -->
+    <string name="title_home">KRIX</string>
+    <string name="title_monitoring">Monitoring</string>
+    <string name="title_profile">Profile</string>
+    <string name="title_preferences">Preferences</string>
+    <string name="title_support">Support</string>
+    <string name="menu_home">Home</string>
+    <string name="nav_open">Open menu</string>
+    <string name="nav_close">Close menu</string>
+    <string name="rb_style_bully">Bully mode, roast me, no mercy</string>
+    <string name="widget_talk">TALK</string>
+    <string name="widget_toggle_on">DEACTIVATE</string>
+    <string name="widget_toggle_off">ACTIVATE</string>
+    <string name="widget_desc">KRIX: usage, toggle &amp; talk</string>
+    <string name="hint_summon">Spend your daily limit on a monitored app to summon KRIX. Tap the icon to talk or type in the panel below it. Drag the icon to the bottom to dismiss.</string>
+
+    <!-- Quick Settings tile -->
+    <string name="tile_label">Talk to KRIX</string>
+
+    <!-- KRIX chat (typing) screen -->
+    <string name="chat_hint">Type to KRIX…</string>
+    <string name="overlay_tap_to_type">Tap to type to KRIX…</string>
+    <string name="assistant_hint">Talk or type to KRIX…</string>
+
+    <!-- Floating bubble -->
+    <string name="settings_bubble_label">Floating bubble</string>
+    <string name="settings_bubble_desc">KRIX stays always on screen</string>
+    <string name="bubble_notif_title">KRIX bubble active</string>
+    <string name="bubble_notif_body">Tap the floating bubble to talk to KRIX.</string>
+    <string name="toast_bubble_needs_overlay">The floating bubble needs the \"Display over other apps\" permission. Grant it on Home first.</string>
+
+    <!-- In-app summon / Try KRIX -->
+    <string name="btn_try_krix">Talk to KRIX</string>
+    <string name="toast_try_needs_overlay">KRIX needs the \"Display over other apps\" permission to appear. Grant it above first.</string>
+
+    <!-- Guided setup banner -->
+    <string name="setup_title_incomplete">Finish setup</string>
+    <string name="setup_title_ready">You\'re ready</string>
+    <string name="setup_body_ready">All set. Activate KRIX, then tap Talk to KRIX to meet him.</string>
+    <string name="setup_step_usage">Grant Usage Access so KRIX can see your screen time</string>
+    <string name="setup_step_overlay">Allow Display over other apps so KRIX can appear</string>
+    <string name="setup_step_mic">Allow the Microphone so you can talk back (optional)</string>
+    <string name="activate_locked_hint">Grant Usage Access and Display over apps to activate</string>
+
+    <!-- Stats -->
+    <string name="title_stats">Stats</string>
+    <string name="stats_streak_label">Day streak</string>
+    <string name="stats_streak_sub">Days you stayed under your limit</string>
+    <string name="stats_best_label">Best streak</string>
+    <string name="stats_wins_label">Focus wins</string>
+    <string name="stats_week_label">This week on monitored apps</string>
+    <string name="stats_chart_label">Last 7 days</string>
+    <string name="stats_empty">No history yet. Activate KRIX and come back tomorrow to start your streak.</string>
+    <string name="stats_today_label">Today\'s budget</string>
+    <string name="stats_today_under">%1$d min left today</string>
+    <string name="stats_today_over">%1$d min over today</string>
+    <string name="stats_win_rate_label">Win rate</string>
+    <string name="stats_avg_label">Avg / day</string>
+    <string name="stats_reclaimed_label">Time reclaimed</string>
+    <string name="stats_days_label">Days tracked</string>
+    <string name="stats_byapp_label">By app today</string>
+    <string name="stats_byapp_empty">No monitored-app time yet today.</string>
+    <string name="stats_best_day_label">Best day (last 30), beat it</string>
+    <string name="stats_topapps_label">Most used apps today</string>
+    <string name="stats_topapps_empty">No screen time tracked yet today.</string>
+    <string name="stats_hourly_label">When you\'re on your phone today</string>
+
+    <!-- Intervention behaviour settings -->
+    <string name="settings_intervention_header">Intervention</string>
+    <string name="settings_breathe_label">Breathe pause</string>
+    <string name="settings_breathe_desc">A short breathing beat before KRIX asks you to close or extend.</string>
+    <string name="settings_extensions_label">Allow extensions</string>
+    <string name="settings_extensions_desc">Let yourself ask for a few more minutes: 15 the first time, then 10 each time after.</string>
+    <string name="settings_eyefollow_label">Playful KRIX</string>
+    <string name="settings_eyefollow_desc">KRIX\'s eyes follow your finger during the breathe screen.</string>
+    <string name="settings_rotate_label">Vary KRIX\'s reactions</string>
+    <string name="settings_rotate_desc">Rotate KRIX\'s lines so repeats never feel like the same nag.</string>
+</resources>

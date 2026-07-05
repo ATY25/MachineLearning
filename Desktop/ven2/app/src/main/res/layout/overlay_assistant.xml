@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Single full-screen assistant overlay (Google-Assistant style).
+     • The root is a transparent, touchable scrim: tapping it (anywhere outside the dock)
+       dismisses KRIX.
+     • The bottom "dock" holds the caption bubble (shown only while KRIX is speaking) and the
+       input pill (text box + mic button). The dock is clickable so taps on it are NOT treated
+       as a dismiss. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/assistant_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#26000000"
+    android:clickable="true"
+    android:focusable="false">
+
+    <LinearLayout
+        android:id="@+id/assistant_dock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:clickable="true"
+        android:focusable="false"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="14dp">
+
+        <!-- Caption: what KRIX is saying. Visible only while speaking. -->
+        <TextView
+            android:id="@+id/assistant_caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_assistant_caption"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="11dp"
+            android:paddingBottom="11dp"
+            android:textColor="#F3EFE8"
+            android:textSize="14sp"
+            android:lineSpacingMultiplier="1.35"
+            android:fontFamily="sans-serif-light"
+            android:visibility="gone" />
+
+        <!-- Input pill: text box (opens the keyboard screen) + mic button. -->
+        <LinearLayout
+            android:id="@+id/assistant_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_assistant_bar"
+            android:paddingStart="20dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp">
+
+            <TextView
+                android:id="@+id/assistant_input"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+                android:text="@string/assistant_hint"
+                android:textColor="#80F3EFE8"
+                android:textSize="15sp" />
+
+            <FrameLayout
+                android:id="@+id/assistant_mic"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_assistant_mic"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_mic"
+                    android:contentDescription="@string/assistant_hint" />
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

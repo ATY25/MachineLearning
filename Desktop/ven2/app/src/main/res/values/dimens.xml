@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="venom_icon_size">72dp</dimen>
+    <dimen name="bubble_size">56dp</dimen>
+    <dimen name="stroke_1dp">1dp</dimen>
+</resources>
